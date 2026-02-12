@@ -1,4 +1,4 @@
-# Umbraco.Content.Trace
+# ContentTrace.Umbraco
 
 Content activity tracking for Umbraco 17. Logs save and publish actions on content nodes and displays them in a backoffice dashboard.
 
@@ -14,7 +14,7 @@ Content activity tracking for Umbraco 17. Logs save and publish actions on conte
 ## Installation
 
 ```bash
-dotnet add package Umbraco.Content.Trace --prerelease
+dotnet add package ContentTrace.Umbraco --prerelease
 ```
 
 ## Setup
