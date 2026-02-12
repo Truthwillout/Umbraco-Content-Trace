@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <StaticWebAssetBasePath>App_Plugins/ContentTrace</StaticWebAssetBasePath>
+
+    <!-- NuGet Package Metadata -->
+    <PackageId>Umbraco.Content.Trace</PackageId>
+    <Version>1.0.0-beta.1</Version>
+    <Authors>Truthwillout</Authors>
+    <Description>Content activity tracking for Umbraco 17. Logs save and publish actions and displays them in a backoffice dashboard.</Description>
+    <PackageTags>umbraco plugin package umbraco-marketplace content-trace activity-log</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/AThomsonSMC/Content-Trace-Package</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Web.Common" Version="[17.0.0, 18.0.0)" />
+    <PackageReference Include="Umbraco.Cms.Persistence.EFCore" Version="[17.0.0, 18.0.0)" />
+  </ItemGroup>
+
+</Project>

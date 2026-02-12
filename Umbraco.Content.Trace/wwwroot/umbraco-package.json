@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/umbraco/Umbraco-CMS/refs/heads/main/src/Umbraco.Cms.Api.Management/OpenApi/umbraco-package-schema.json",
+  "name": "Content Trace",
+  "version": "1.0.0",
+  "extensions": [
+    {
+      "type": "dashboard",
+      "alias": "ContentTrace.Dashboard",
+      "name": "Content Trace Dashboard",
+      "element": "/App_Plugins/ContentTrace/dashboard.js",
+      "elementName": "content-trace-dashboard",
+      "weight": 10,
+      "meta": {
+        "label": "Content Trace",
+        "pathname": "content-trace"
+      },
+      "conditions": [
+        {
+          "alias": "Umb.Condition.SectionAlias",
+          "match": "Umb.Section.Content"
+        }
+      ]
+    }
+  ]
+}
