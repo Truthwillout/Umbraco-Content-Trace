@@ -8,7 +8,7 @@
 
     <!-- NuGet Package Metadata -->
     <PackageId>ContentTrace.Umbraco</PackageId>
-    <Version>1.0.0-beta.1</Version>
+    <Version>1.0.0-beta.3</Version>
     <Authors>Truthwillout</Authors>
     <Description>Content activity tracking for Umbraco 17. Logs save and publish actions and displays them in a backoffice dashboard.</Description>
     <PackageTags>umbraco plugin package umbraco-marketplace content-trace activity-log</PackageTags>
