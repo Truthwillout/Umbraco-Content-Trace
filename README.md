@@ -11,12 +11,6 @@ Content activity tracking for Umbraco 17. Logs save and publish actions on conte
 - REST API endpoint for programmatic access
 - Automatic database migration on startup (no manual setup required)
 
-## Installation
-
-```bash
-dotnet add package ContentTrace.Umbraco --prerelease
-```
-
 ## Setup
 
 Add `MapControllers()` in your `Program.cs` endpoint configuration. This is required for the API controller to work:
