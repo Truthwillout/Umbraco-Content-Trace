@@ -1,5 +1,6 @@
 import { UmbLitElement } from "@umbraco-cms/backoffice/lit-element";
 import { html, css, nothing } from "@umbraco-cms/backoffice/external/lit";
+import { UMB_AUTH_CONTEXT } from "@umbraco-cms/backoffice/auth";
 
 export class ContentTraceDashboard extends UmbLitElement {
 
@@ -14,6 +15,11 @@ export class ContentTraceDashboard extends UmbLitElement {
     this._activities = [];
     this._loading = true;
     this._error = "";
+    this._authContext = null;
+
+    this.consumeContext(UMB_AUTH_CONTEXT, (ctx) => {
+      this._authContext = ctx;
+    });
   }
 
   connectedCallback() {
@@ -21,12 +27,26 @@ export class ContentTraceDashboard extends UmbLitElement {
     this._fetchActivities();
   }
 
+  async _getAuthHeaders() {
+    const headers = {};
+    try {
+      const token = await this._authContext?.getLatestToken?.();
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+      }
+    } catch {
+      // If token retrieval fails, request proceeds without auth and server will 401.
+    }
+    return headers;
+  }
+
   async _fetchActivities() {
     this._loading = true;
     this._error = "";
 
     try {
-      const response = await fetch("/api/content-trace/activity");
+      const headers = await this._getAuthHeaders();
+      const response = await fetch("/backoffice/api/content-trace/activity", { headers });
 
       if (!response.ok) {
         throw new Error(`Server responded with ${response.status}`);

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Umbraco.Content.Trace.Data;
@@ -5,7 +6,8 @@ using Umbraco.Content.Trace.Data;
 namespace Umbraco.Content.Trace.Controllers;
 
 [ApiController]
-[Route("api/content-trace")]
+[Route("backoffice/api/content-trace")]
+[Authorize(AuthenticationSchemes = Umbraco.Cms.Core.Constants.Security.BackOfficeAuthenticationType)]
 public class ContentTraceApiController : ControllerBase
 {
     private readonly ContentTraceDbContext _dbContext;
